@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungi Kami - SMAN 1 Yosowilangun</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --wa-green: #16a34a;
+      --wa-hover: #15803d;
+      --wa-soft: #f0fdf4;
+      --gold: #f59e0b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 3.5rem;
+      overflow-x: hidden;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 3.25rem 1.25rem 5.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(45px);
+      opacity: 0.4;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #38bdf8;
+      top: -90px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #22c55e;
+      bottom: -100px;
+      right: -50px;
+      animation-delay: -4s;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ================= CONTAINER ================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ================= QUICK INFO CARDS ================= */
+    .quick-grid {
+      margin-top: -3.2rem;
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .info-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-blue { background: var(--accent-soft); color: var(--accent); }
+    .icon-green { background: var(--wa-soft); color: var(--wa-green); }
+    .icon-amber { background: #fef3c7; color: #d97706; }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .info-actions {
+      display: flex;
+      gap: 0.6rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 0.55rem 0.85rem;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .mini-btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .mini-btn.wa {
+      background: var(--wa-green);
+      color: #ffffff;
+      border-color: var(--wa-green);
+    }
+
+    .mini-btn.wa:hover {
+      background: var(--wa-hover);
+    }
+
+    /* ================= MAIN SPLIT LAYOUT ================= */
+    .main-grid {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    label span.req {
+      color: #ef4444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Submit Action Buttons */
+    .submit-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit {
+      padding: 0.88rem 1.1rem;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .btn-gas {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-gas:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-gas:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-wa-direct {
+      background: var(--wa-green);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-wa-direct:hover {
+      background: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-email-fallback {
+      grid-column: 1 / -1;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-email-fallback:hover {
+      background: #e2e8f0;
+    }
+
+    /* Alert Status Box */
+    .status-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .status-banner.success {
+      display: flex;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .status-banner.error {
+      display: flex;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    /* ================= RIGHT COLUMN: MAP & HOURS ================= */
+    .side-stack {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 16px;
+      background: #e2e8f0;
+      display: block;
+    }
+
+    .hours-list {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .hour-day {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hour-time {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hour-time.closed {
+      color: #ef4444;
+    }
+
+    /* ================= FAQ ACCORDION ================= */
+    .faq-section {
+      margin-top: 2.25rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.1rem 1.3rem;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-question i {
+      transition: transform 0.25s ease;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 1.3rem;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 220px;
+      padding: 0 1.3rem 1.15rem;
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(25px, 20px) scale(1.1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid, .submit-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-lucide="headset" style="width:15px;height:15px;"></i>
+        Layanan Informasi & Humas
+      </div>
+      <h1>Hubungi SMAN 1 Yosowilangun</h1>
+      <p>Sampaikan pertanyaan, permohonan informasi akademik, administrasi, maupun kerja sama langsung kepada tim admin sekolah kami.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Kartu Kontak Utama -->
+    <section class="quick-grid">
+      <!-- Kartu Alamat -->
+      <article class="info-card">
+        <div class="info-top">
+          <div class="icon-box icon-amber">
+            <i data-lucide="map-pin" style="width:24px;height:24px;"></i>
+          </div>
+          <div>
+            <div class="info-label">Alamat Sekolah</div>
+            <div class="info-value">Jl. Raya Kebonsari 02 Yosowilangun - Lumajang - Jawa Timur 67382</div>
+          </div>
+        </div>
+        <div class="info-actions">
+          <button type="button" class="mini-btn" onclick="copyText('Jl. Raya Kebonsari 02 Yosowilangun - Lumajang - Jawa Timur 67382', 'Alamat sekolah berhasil disalin!')">
+            <i data-lucide="copy" style="width:14px;height:14px;"></i> Salin Alamat
+          </button>
+          <a href="https://maps.google.com/?q=SMAN+1+Yosowilangun+Lumajang" target="_blank" rel="noopener" class="mini-btn primary">
+            <i data-lucide="navigation" style="width:14px;height:14px;"></i> Google Maps
+          </a>
+        </div>
+      </article>
+
+      <!-- Kartu HP/WA -->
+      <article class="info-card">
+        <div class="info-top">
+          <div class="icon-box icon-green">
+            <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+          </div>
+          <div>
+            <div class="info-label">HP / WhatsApp Admin</div>
+            <div class="info-value">+62 851-2209-7388</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Respon cepat pada jam kerja sekolah</div>
+          </div>
+        </div>
+        <div class="info-actions">
+          <button type="button" class="mini-btn" onclick="copyText('+62 851-2209-7388', 'Nomor WhatsApp berhasil disalin!')">
+            <i data-lucide="copy" style="width:14px;height:14px;"></i> Salin Nomor
+          </button>
+          <a href="https://wa.me/6285122097388?text=Halo%20Admin%20SMAN%201%20Yosowilangun,%20saya%20ingin%20bertanya%20mengenai..." target="_blank" rel="noopener" class="mini-btn wa">
+            <i data-lucide="send" style="width:14px;height:14px;"></i> Chat WA
+          </a>
+        </div>
+      </article>
+
+      <!-- Kartu Email -->
+      <article class="info-card">
+        <div class="info-top">
+          <div class="icon-box icon-blue">
+            <i data-lucide="mail" style="width:24px;height:24px;"></i>
+          </div>
+          <div>
+            <div class="info-label">Email Resmi Sekolah</div>
+            <div class="info-value">sman01yosowilangun@gmail.com</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Untuk surat-menyurat & instansi</div>
+          </div>
+        </div>
+        <div class="info-actions">
+          <button type="button" class="mini-btn" onclick="copyText('sman01yosowilangun@gmail.com', 'Alamat email berhasil disalin!')">
+            <i data-lucide="copy" style="width:14px;height:14px;"></i> Salin Email
+          </button>
+          <a href="mailto:sman01yosowilangun@gmail.com" class="mini-btn primary">
+            <i data-lucide="external-link" style="width:14px;height:14px;"></i> Kirim Email
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Formulir & Peta -->
+    <section class="main-grid">
+      <!-- Kolom Kiri: Form Kirim Pesan -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2><i data-lucide="message-square-plus" style="width:22px;height:22px;color:var(--accent);"></i> Kirim Pesan atau Pertanyaan</h2>
+          <p>Isi formulir di bawah ini untuk mengirim pesan ke sistem Admin (Spreadsheet & Email) atau langsung terhubung ke WhatsApp Admin.</p>
+        </div>
+
+        <form id="contactForm" onsubmit="handleGasSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="senderName">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="senderName" name="nama" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderPhone">No. HP / WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="senderPhone" name="telepon" placeholder="Contoh: 081234567890" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderRole">Status Pengirim <span class="req">*</span></label>
+              <select id="senderRole" name="status" required>
+                <option value="Calon Peserta Didik">Calon Peserta Didik</option>
+                <option value="Orang Tua / Wali Murid">Orang Tua / Wali Murid</option>
+                <option value="Siswa SMAYO">Siswa SMAN 1 Yosowilangun</option>
+                <option value="Alumni">Alumni</option>
+                <option value="Instansi / Lembaga">Instansi / Lembaga</option>
+                <option value="Masyarakat Umum">Masyarakat Umum</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="topic">Kategori Pertanyaan <span class="req">*</span></label>
+              <select id="topic" name="kategori" required>
+                <option value="Informasi SPMB / PPDB">Informasi SPMB / PPDB</option>
+                <option value="Administrasi & Surat-menyurat">Administrasi & Surat-menyurat</option>
+                <option value="Kesiswaan & Ekstrakurikuler">Kesiswaan & Ekstrakurikuler</option>
+                <option value="Kurikulum & Akademik">Kurikulum & Akademik</option>
+                <option value="Humas & Kerja Sama">Humas & Kerja Sama</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="message">Isi Pesan / Pertanyaan <span class="req">*</span></label>
+              <textarea id="message" name="pesan" placeholder="Tuliskan detail pertanyaan atau keperluan Anda secara jelas..." required></textarea>
+            </div>
+          </div>
+
+          <div class="submit-group">
+            <button type="submit" class="btn-submit btn-gas" id="btnSubmitGas">
+              <i data-lucide="send" style="width:17px;height:17px;"></i>
+              <span>Kirim ke Admin Sekolah</span>
+            </button>
+
+            <button type="button" class="btn-submit btn-wa-direct" onclick="sendDirectWA()">
+              <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
+              <span>Kirim Langsung via WA</span>
+            </button>
+
+            <button type="button" class="btn-submit btn-email-fallback" onclick="sendDirectEmail()">
+              <i data-lucide="mail" style="width:16px;height:16px;"></i>
+              <span>Atau Kirim Melalui Aplikasi Email</span>
+            </button>
+          </div>
+
+          <div id="statusBanner" class="status-banner" role="alert"></div>
+        </form>
+      </div>
+
+      <!-- Kolom Kanan: Peta & Jam Operasional -->
+      <div class="side-stack">
+        <div class="panel">
+          <div class="panel-header">
+            <h2><i data-lucide="map" style="width:21px;height:21px;color:var(--accent);"></i> Lokasi Sekolah</h2>
+            <p>SMAN 1 Yosowilangun, Kabupaten Lumajang</p>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Peta Lokasi SMAN 1 Yosowilangun"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=SMAN%201%20Yosowilangun%20Lumajang&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:0.85rem;">
+            <h2><i data-lucide="clock" style="width:21px;height:21px;color:var(--gold);"></i> Jam Layanan Tata Usaha</h2>
+            <p>Pelayanan administrasi & informasi tatap muka</p>
+          </div>
+
+          <div class="hours-list">
+            <div class="hour-row">
+              <span class="hour-day">Senin – Kamis</span>
+              <span class="hour-time">07.00 – 15.30 WIB</span>
+            </div>
+            <div class="hour-row">
+              <span class="hour-day">Jumat</span>
+              <span class="hour-time">07.00 – 11.30 WIB</span>
+            </div>
+            <div class="hour-row">
+              <span class="hour-day">Sabtu – Minggu</span>
+              <span class="hour-time closed">Tutup / Libur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="section-header">
+        <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara mendapatkan informasi terbaru seputar SPMB / PPDB SMAN 1 Yosowilangun?</span>
+            <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Informasi resmi jadwal, jalur pendaftaran, dan persyaratan SPMB/PPDB diumumkan melalui portal resmi sekolah serta dapat ditanyakan langsung ke nomor WhatsApp Admin di <strong>+62 851-2209-7388</strong> pada jam kerja.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana prosedur pengurusan legalisir ijazah atau surat keterangan bagi alumni?</span>
+            <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Alumni dapat datang langsung ke bagian Tata Usaha (TAS) SMAN 1 Yosowilangun pada hari Senin–Jumat dengan membawa ijazah/dokumen asli beserta fotokopiannya, atau melakukan konfirmasi terlebih dahulu melalui formulir di atas.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Ke mana instansi atau mitra luar harus mengirimkan surat permohonan kerja sama/kegiatan?</span>
+            <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+          </button>
+          <div class="faq-answer">
+            Surat resmi digital dapat dikirimkan melalui email <strong>sman01yosowilangun@gmail.com</strong> dengan menyertakan subjek instansi dan perihal surat, kemudian konfirmasi melalui WhatsApp Humas/Admin sekolah.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast">
+    <i data-lucide="check-circle-2" style="width:17px;height:17px;color:#4ade80;"></i>
+    <span id="toastMsg">Tersalin!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI PENTING:
+    // Ganti URL di bawah ini dengan URL Web App dari Google Apps Script (Code.gs)
+    // =========================================================================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyNB9odopCXtptwG9mFjUbiWzOLgjL1kAm1n7qnByhPvHQOZoNRMp4w3fxBuLN8CgEp/exec";
+    const ADMIN_WA_NUMBER = "6285122097388";
+    const ADMIN_EMAIL = "sman01yosowilangun@gmail.com";
+
+    // Kirim Data ke Backend Google Apps Script (Spreadsheet + Notifikasi Email)
+    async function handleGasSubmit(event) {
+      event.preventDefault();
+
+      const btn = document.getElementById('btnSubmitGas');
+      const statusBanner = document.getElementById('statusBanner');
+
+      const payload = {
+        nama: document.getElementById('senderName').value.trim(),
+        telepon: document.getElementById('senderPhone').value.trim(),
+        status: document.getElementById('senderRole').value,
+        kategori: document.getElementById('topic').value,
+        pesan: document.getElementById('message').value.trim()
+      };
+
+      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("PASTE_URL")) {
+        showStatus("error", "URL Google Apps Script belum dipasang di kode. Gunakan tombol 'Kirim Langsung via WA' atau pasang URL Web App GAS terlebih dahulu.");
+        return;
+      }
+
+      // Loading State
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="spin" style="width:17px;height:17px;"></i><span>Mengirim Pesan...</span>`;
+      lucide.createIcons();
+      statusBanner.className = "status-banner";
+
+      try {
+        const response = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          showStatus("success", `Terima kasih, ${payload.nama}! Pesan Anda telah tercatat di sistem Admin SMAN 1 Yosowilangun dan akan segera ditindaklanjuti.`);
+          document.getElementById('contactForm').reset();
+        } else {
+          throw new Error(result.message || "Gagal menyimpan pesan.");
+        }
+      } catch (err) {
+        showStatus("error", "Terjadi kendala koneksi saat mengirim ke server. Silakan gunakan tombol hijau 'Kirim Langsung via WA' agar pesan langsung diterima Admin.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="send" style="width:17px;height:17px;"></i><span>Kirim ke Admin Sekolah</span>`;
+        lucide.createIcons();
+        notifyParentHeight();
+      }
+    }
+
+    // Kirim Langsung ke WhatsApp Admin dengan Format Rapi
+    function sendDirectWA() {
+      const nama = document.getElementById('senderName').value.trim();
+      const telepon = document.getElementById('senderPhone').value.trim();
+      const status = document.getElementById('senderRole').value;
+      const kategori = document.getElementById('topic').value;
+      const pesan = document.getElementById('message').value.trim();
+
+      if (!nama || !pesan) {
+        showStatus("error", "Mohon isi minimal Nama Lengkap dan Isi Pesan sebelum mengirim ke WhatsApp Admin.");
+        document.getElementById(!nama ? 'senderName' : 'message').focus();
+        return;
+      }
+
+      const textWA =
+`Assalamu'alaikum / Salam Sejahtera Admin *SMAN 1 Yosowilangun*,
+
+Perkenalkan saya:
+• *Nama:* ${nama}
+• *Status:* ${status}
+• *No. HP:* ${telepon || '-'}
+• *Kategori:* ${kategori}
+
+*Pesan / Pertanyaan:*
+${pesan}
+
+Terima kasih.`;
+
+      const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(textWA)}`;
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    // Kirim Langsung via Email Client (mailto:)
+    function sendDirectEmail() {
+      const nama = document.getElementById('senderName').value.trim() || "Pengunjung Website";
+      const telepon = document.getElementById('senderPhone').value.trim() || "-";
+      const status = document.getElementById('senderRole').value;
+      const kategori = document.getElementById('topic').value;
+      const pesan = document.getElementById('message').value.trim();
+
+      if (!pesan) {
+        showStatus("error", "Mohon tuliskan isi pesan terlebih dahulu sebelum membuka aplikasi email.");
+        document.getElementById('message').focus();
+        return;
+      }
+
+      const subject = `[Kontak Website SMAYO] ${kategori} - ${nama}`;
+      const body =
+`Yth. Admin SMAN 1 Yosowilangun,
+
+Nama Lengkap : ${nama}
+Status       : ${status}
+No. HP / WA  : ${telepon}
+Kategori     : ${kategori}
+
+Isi Pesan / Pertanyaan:
+${pesan}
+
+Hormat saya,
+${nama}`;
+
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function showStatus(type, message) {
+      const banner = document.getElementById('statusBanner');
+      const iconName = type === 'success' ? 'check-circle-2' : 'alert-circle';
+      banner.className = `status-banner ${type}`;
+      banner.innerHTML = `<i data-lucide="${iconName}" style="width:19px;height:19px;flex-shrink:0;margin-top:2px;"></i><span>${message}</span>`;
+      lucide.createIcons();
+      notifyParentHeight();
+    }
+
+    // Copy to Clipboard + Toast
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      });
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+      setTimeout(notifyParentHeight, 320);
+    }
+
+    // Auto-resize untuk Blogspot / Google Sites iframe
+    function notifyParentHeight() {
+      const height = document.documentElement.scrollHeight;
+      window.parent.postMessage({ type: 'smayo-resize', height: height }, '*');
+    }
+
+    window.addEventListener('resize', notifyParentHeight);
+    lucide.createIcons();
+    notifyParentHeight();
+  </script>
+</body>
+</html>
